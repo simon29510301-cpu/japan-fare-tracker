@@ -1,0 +1,1 @@
+{"best_flights": [{"flights": [{"flight_number": "MM 9", "airline": "x", "departure_airport": {"id": "TPE", "time": "2027-04-25 23:30"}, "arrival_airport": {"id": "NGO", "time": "2027-04-26 03:20"}}], "price": 13000, "departure_token": "ngo_mm"}]}

@@ -56,7 +56,7 @@ details summary{cursor:pointer;color:var(--ink2)}
 .empty{color:var(--ink2);padding:40px;text-align:center}
 </style></head><body><main>
 <h1>日本機票每日最低總價</h1>
-<p class="sub">去程 2027/4/26 中午前從台灣起飛，回程 2027/5/3 10:00 後從日本起飛。只算直飛，2 位成人，含每人 1 件托運（廉航已加行李費，估計值）。資料來源 Google Flights（經 SerpApi），每天台灣時間約 10:00 更新。</p>
+<p class="sub">去程 2027/4/25 22:00 至 4/26 12:00 從台灣起飛，回程 2027/5/3 12:00 後從日本起飛、當晚 24:00 前抵達台灣。只算直飛，2 位成人，含每人 1 件托運（廉航已加行李費，估計值）。資料來源 Google Flights（經 SerpApi），每天台灣時間約 10:00 更新。</p>
 <div class="tiles" id="tiles"></div>
 <div class="card"><div class="legend" id="legend"></div><div id="chart"></div></div>
 <div class="card"><details><summary>表格檢視與航班明細</summary><div id="table" style="overflow-x:auto"></div></details></div>
