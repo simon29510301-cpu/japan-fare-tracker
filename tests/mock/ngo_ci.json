@@ -1,0 +1,1 @@
+{"best_flights": [{"flights": [{"flight_number": "CI 151", "airline": "中華航空", "departure_airport": {"id": "NGO", "time": "2027-05-03 12:50"}, "arrival_airport": {"id": "TPE", "time": "2027-05-03 15:00"}}], "price": 22000}]}

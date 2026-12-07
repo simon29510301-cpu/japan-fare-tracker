@@ -1,0 +1,26 @@
+{
+  "_說明": "所有時間為當地時間。修改這個檔案就能調整路線、日期與行李費，不必改程式。",
+  "passengers": {"adults": 2},
+  "currency": "TWD",
+  "outbound_date": "2027-04-26",
+  "return_date": "2027-05-03",
+  "outbound_times": "0,11",
+  "return_times": "10,23",
+  "outbound_latest_hhmm": "11:59",
+  "return_earliest_hhmm": "10:00",
+  "taiwan_airports": "TPE,TSA",
+  "routes": [
+    {"id": "TOY", "name": "富山進出", "type": "round_trip", "japan_in": "TOY", "japan_out": "TOY", "followups": 0,
+     "_備註": "只有華航飛，followups=0 時假設回程與去程同一家航空，省下查詢次數"},
+    {"id": "NGO", "name": "名古屋進出", "type": "round_trip", "japan_in": "NGO", "japan_out": "NGO", "followups": 2},
+    {"id": "NGO-KMQ", "name": "名古屋進、小松出", "type": "multi_city", "japan_in": "NGO", "japan_out": "KMQ", "followups": 2}
+  ],
+  "checked_bag_fee_twd_per_person_per_leg": {
+    "_說明": "廉航每人每段 20kg 托運行李線上預購費（新台幣）。以下為估計值，請到官網試訂確認後修改。航空代碼以班號前兩碼比對。",
+    "IT": 1000,
+    "MM": 1100,
+    "GK": 1100,
+    "TR": 1200
+  },
+  "min_searches_left_for_followups": 15
+}

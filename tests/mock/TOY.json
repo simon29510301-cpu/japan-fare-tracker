@@ -1,0 +1,1 @@
+{"best_flights": [{"flights": [{"flight_number": "CI 128", "airline": "中華航空", "departure_airport": {"id": "TPE", "time": "2027-04-26 07:30"}, "arrival_airport": {"id": "TOY", "time": "2027-04-26 11:40"}}], "price": 31800, "departure_token": "t1"}]}
