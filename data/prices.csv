@@ -1,3 +1,4 @@
 query_date,query_time,route_id,route_name,total_twd,fare_twd,bag_fee_twd,outbound,return,searches_used,note
 2026-12-07,12:14,TOY,富山進出,39916,39916,0,CI 170 中華航空 TPE 2027-04-26 07:00→TOY 11:05,（未查回程，假設同航空）,1,
 2026-12-07,12:14,NGO,名古屋進出,24080,19680,4400,MM 724 樂桃航空 TPE 2027-04-26 02:10→NGO 06:00,MM 723 樂桃航空 NGO 2027-05-03 22:45→TPE 00:55,3,
+2026-12-07,12:22,NGO-KMQ,名古屋進、小松出,40190,37990,2200,MM 724 樂桃航空 TPE 2027-04-26 02:10→NGO 06:00,BR 157 長榮航空 KMQ 2027-05-03 11:45→TPE 13:55,2,兩張單程票
