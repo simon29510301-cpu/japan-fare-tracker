@@ -31,14 +31,14 @@ details summary{cursor:pointer;color:var(--ink2)}
 .empty{color:var(--ink2);padding:40px;text-align:center}
 </style></head><body><main>
 <h1>日本機票每日最低總價</h1>
-<p class="sub">去程 2027/4/26 中午前從台灣起飛，回程 2027/5/3 10:00 後從日本起飛。只算直飛，2 位成人，含每人 1 件托運（廉航已加行李費，估計值）。資料來源 Google Flights（經 SerpApi），每天台灣時間約 10:00 更新。</p>
+<p class="sub">去程 2027/4/25 22:00 至 4/26 12:00 從台灣起飛，回程 2027/5/3 12:00 後從日本起飛、當晚 24:00 前抵達台灣。只算直飛，2 位成人，含每人 1 件托運（廉航已加行李費，估計值）。資料來源 Google Flights（經 SerpApi），每天台灣時間約 10:00 更新。</p>
 <div class="tiles" id="tiles"></div>
 <div class="card"><div class="legend" id="legend"></div><div id="chart"></div></div>
 <div class="card"><details><summary>表格檢視與航班明細</summary><div id="table" style="overflow-x:auto"></div></details></div>
-<p class="sub">最後更新：2026-12-07 12:22（台灣時間）</p>
+<p class="sub">最後更新：2026-12-07 23:20（台灣時間）</p>
 </main><div id="tip"></div>
 <script>
-const S=[{"id": "TOY", "name": "富山進出", "light": "#257de0", "dark": "#338ced", "pts": [{"d": "2026-12-07", "v": 39916, "fare": "39916", "bag": "0", "out": "CI 170 中華航空 TPE 2027-04-26 07:00→TOY 11:05", "ret": "（未查回程，假設同航空）"}]}, {"id": "NGO", "name": "名古屋進出", "light": "#f47230", "dark": "#e76624", "pts": [{"d": "2026-12-07", "v": 24080, "fare": "19680", "bag": "4400", "out": "MM 724 樂桃航空 TPE 2027-04-26 02:10→NGO 06:00", "ret": "MM 723 樂桃航空 NGO 2027-05-03 22:45→TPE 00:55"}]}, {"id": "NGO-KMQ", "name": "名古屋進、小松出", "light": "#00b894", "dark": "#00a888", "pts": [{"d": "2026-12-07", "v": 40190, "fare": "37990", "bag": "2200", "out": "MM 724 樂桃航空 TPE 2027-04-26 02:10→NGO 06:00", "ret": "BR 157 長榮航空 KMQ 2027-05-03 11:45→TPE 13:55"}]}];
+const S=[{"id": "TOY", "name": "富山進出", "light": "#257de0", "dark": "#338ced", "pts": [{"d": "2026-12-07", "v": 39916, "fare": "39916", "bag": "0", "out": "CI 170 中華航空 TPE 2027-04-26 07:00→TOY 11:05", "ret": "（未查回程，假設同航空）"}]}, {"id": "NGO", "name": "名古屋進出", "light": "#f47230", "dark": "#e76624", "pts": [{"d": "2026-12-07", "v": 27218, "fare": "23218", "bag": "4000", "out": "IT 206 台灣虎航 TPE 2027-04-26 09:00→NGO 12:55", "ret": "IT 209 台灣虎航 NGO 2027-05-03 21:45→TPE 23:45"}]}, {"id": "NGO-KMQ", "name": "名古屋進、小松出", "light": "#00b894", "dark": "#00a888", "pts": []}];
 const dark=matchMedia('(prefers-color-scheme: dark)').matches;
 const col=s=>dark?s.dark:s.light;
 const fmt=v=>'NT$'+v.toLocaleString('en-US');

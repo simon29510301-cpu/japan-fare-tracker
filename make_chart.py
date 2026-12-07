@@ -56,7 +56,7 @@ details summary{cursor:pointer;color:var(--ink2)}
 .empty{color:var(--ink2);padding:40px;text-align:center}
 </style></head><body><main>
 <h1>日本機票每日最低總價</h1>
-<p class="sub">去程 2027/4/26 中午前從台灣起飛，回程 2027/5/3 10:00 後從日本起飛。只算直飛，2 位成人，含每人 1 件托運（廉航已加行李費，估計值）。資料來源 Google Flights（經 SerpApi），每天台灣時間約 10:00 更新。</p>
+<p class="sub">去程 2027/4/25 22:00 至 4/26 12:00 從台灣起飛，回程 2027/5/3 12:00 後從日本起飛、當晚 24:00 前抵達台灣。只算直飛，2 位成人，含每人 1 件托運（廉航已加行李費，估計值）。資料來源 Google Flights（經 SerpApi），每天台灣時間約 10:00 更新。</p>
 <div class="tiles" id="tiles"></div>
 <div class="card"><div class="legend" id="legend"></div><div id="chart"></div></div>
 <div class="card"><details><summary>表格檢視與航班明細</summary><div id="table" style="overflow-x:auto"></div></details></div>
@@ -134,12 +134,23 @@ def make_png(series):
     from datetime import date
     fig, ax = plt.subplots(figsize=(10, 5), dpi=120)
     ends = []
+    alld = []
     for s in series:
         if not s["pts"]:
+            ax.plot([], [], color=s["light"], lw=2, marker="o", ms=4, label=f"{s['name']}（今日無符合條件的直飛）")
             continue
         xs = [date.fromisoformat(p["d"]) for p in s["pts"]]; ys = [p["v"] for p in s["pts"]]
         ax.plot(xs, ys, color=s["light"], lw=2, marker="o" if len(xs) < 30 else None, ms=4, label=s["name"])
-        ends.append([ys[-1], xs[-1], f"{s['name']} {ys[-1]:,}"])
+        ends.append([ys[-1], xs[-1], f"{s['name']} {ys[-1]:,}"]); alld += xs
+    if alld:  # 資料天數少時，X 軸至少顯示一週，避免自動縮放成好幾年
+        from datetime import timedelta
+        import matplotlib.dates as mdates
+        a, b = min(alld), max(alld)
+        ax.set_xlim(a - timedelta(days=1), max(b + timedelta(days=2), a + timedelta(days=7)))
+        ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=3, maxticks=10))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d"))
+        lo, hi = ax.get_ylim(); pad = max((hi - lo) * 0.1, 2000)
+        ax.set_ylim(lo - pad, hi + pad)
     # 末端標籤：依高度排序，太近就往上推，避免重疊
     lo, hi = ax.get_ylim(); gap = (hi - lo) * 0.05
     ends.sort()
@@ -148,7 +159,7 @@ def make_png(series):
     for yv, xv, txt in ends:
         ax.annotate(txt, (xv, yv), xytext=(8, 0), textcoords="offset points", va="center", fontsize=9,
                     color="#191919", annotation_clip=False)
-    ax.set_title("日本機票每日最低總價（2 人來回、直飛、含托運）", loc="left", fontsize=12)
+    ax.set_title("日本機票每日最低總價（2 人來回、直飛、含托運）", loc="left", fontsize=12, pad=28)
     ax.set_xlabel("查詢日期", color="#666"); ax.set_ylabel("總價（新台幣）", color="#666")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     ax.grid(axis="y", color="#e7e7e7"); ax.set_axisbelow(True)
@@ -156,7 +167,7 @@ def make_png(series):
         ax.spines[sp].set_visible(False)
     ax.spines["bottom"].set_color("#c2c2c2"); ax.tick_params(colors="#666")
     if any(s["pts"] for s in series):
-        ax.legend(frameon=False, loc="upper left")
+        ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, fontsize=9)
     fig.autofmt_xdate(); fig.tight_layout()
     fig.savefig(os.path.join(DOCS, "chart.png")); plt.close(fig)
 
