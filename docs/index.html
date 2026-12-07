@@ -35,10 +35,10 @@ details summary{cursor:pointer;color:var(--ink2)}
 <div class="tiles" id="tiles"></div>
 <div class="card"><div class="legend" id="legend"></div><div id="chart"></div></div>
 <div class="card"><details><summary>表格檢視與航班明細</summary><div id="table" style="overflow-x:auto"></div></details></div>
-<p class="sub">最後更新：2026-12-07 12:15（台灣時間）</p>
+<p class="sub">最後更新：2026-12-07 12:22（台灣時間）</p>
 </main><div id="tip"></div>
 <script>
-const S=[{"id": "TOY", "name": "富山進出", "light": "#257de0", "dark": "#338ced", "pts": [{"d": "2026-12-07", "v": 39916, "fare": "39916", "bag": "0", "out": "CI 170 中華航空 TPE 2027-04-26 07:00→TOY 11:05", "ret": "（未查回程，假設同航空）"}]}, {"id": "NGO", "name": "名古屋進出", "light": "#f47230", "dark": "#e76624", "pts": [{"d": "2026-12-07", "v": 24080, "fare": "19680", "bag": "4400", "out": "MM 724 樂桃航空 TPE 2027-04-26 02:10→NGO 06:00", "ret": "MM 723 樂桃航空 NGO 2027-05-03 22:45→TPE 00:55"}]}, {"id": "NGO-KMQ", "name": "名古屋進、小松出", "light": "#00b894", "dark": "#00a888", "pts": [{"d": "2026-12-07", "v": 94630, "fare": "94630", "bag": "0", "out": "CX 530 國泰航空 TPE 2027-04-26 11:30→NGO 15:30", "ret": "BR 157 長榮航空 KMQ 2027-05-03 11:45→TPE 13:55"}]}];
+const S=[{"id": "TOY", "name": "富山進出", "light": "#257de0", "dark": "#338ced", "pts": [{"d": "2026-12-07", "v": 39916, "fare": "39916", "bag": "0", "out": "CI 170 中華航空 TPE 2027-04-26 07:00→TOY 11:05", "ret": "（未查回程，假設同航空）"}]}, {"id": "NGO", "name": "名古屋進出", "light": "#f47230", "dark": "#e76624", "pts": [{"d": "2026-12-07", "v": 24080, "fare": "19680", "bag": "4400", "out": "MM 724 樂桃航空 TPE 2027-04-26 02:10→NGO 06:00", "ret": "MM 723 樂桃航空 NGO 2027-05-03 22:45→TPE 00:55"}]}, {"id": "NGO-KMQ", "name": "名古屋進、小松出", "light": "#00b894", "dark": "#00a888", "pts": []}];
 const dark=matchMedia('(prefers-color-scheme: dark)').matches;
 const col=s=>dark?s.dark:s.light;
 const fmt=v=>'NT$'+v.toLocaleString('en-US');

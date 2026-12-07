@@ -20,7 +20,7 @@
 ## 運作方式
 
 1. `fetch_prices.py` 透過 [SerpApi Google Flights API](https://serpapi.com/google-flights-api) 查 Google Flights（合法付費 API，不直接爬 Google）。
-2. 每條路線先查去程，再對最便宜的幾個去程查回程，算出「票價＋廉航行李費」最低的組合。每天最多約 7 次查詢，一個月約 220 次，在 SerpApi 免費方案每月 250 次內。
+2. 來回路線先查去程，再對最便宜的幾個去程查回程，算出「票價＋廉航行李費」最低的組合。名古屋進小松出改成查兩張單程票相加（同一張票的開口行程只能混搭航空，價格偏高）。每天最多 6 次查詢，一個月約 190 次，在 SerpApi 免費方案每月 250 次內。
 3. `make_chart.py` 產生 `docs/index.html` 和 `docs/chart.png`。
 4. GitHub Actions（`.github/workflows/daily.yml`）每天 UTC 02:00 執行並把結果存回儲存庫。
 

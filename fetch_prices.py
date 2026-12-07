@@ -78,6 +78,26 @@ def ok_leg(opt, date, earliest=None, latest=None):
     return True
 
 
+def run_two_one_ways(cli, cfg, route, base, bag):
+    """開口行程拆成兩張單程票分開買：去程 台灣→japan_in，回程 japan_out→台灣。"""
+    tw = cfg["taiwan_airports"]
+    legs = [("out", tw, route["japan_in"], cfg["outbound_date"], cfg["outbound_times"], None, cfg["outbound_latest_hhmm"]),
+            ("ret", route["japan_out"], tw, cfg["return_date"], cfg["return_times"], cfg["return_earliest_hhmm"], None)]
+    picked = {}
+    for name, dep, arr, date, times, earliest, latest in legs:
+        params = dict(base, type=2, departure_id=dep, arrival_id=arr, outbound_date=date, outbound_times=times,
+                      _mock=f"{route['id']}-{name}")
+        data = cli.search(params)
+        opts = [o for o in options(data) if ok_leg(o, date, earliest=earliest, latest=latest)]
+        if not opts:
+            return None, data.get("_error", "沒有符合條件的" + ("去程" if name == "out" else "回程") + "直飛")
+        picked[name] = min(opts, key=lambda o: o["price"] + bag(carrier(o)))
+    o, r = picked["out"], picked["ret"]
+    fee = bag(carrier(o)) + bag(carrier(r))
+    return {"total_twd": o["price"] + r["price"] + fee, "fare_twd": o["price"] + r["price"], "bag_fee_twd": fee,
+            "outbound": describe(o), "return": describe(r)}, "兩張單程票"
+
+
 def run_route(cli, cfg, route, allow_followups):
     n = cfg["passengers"]["adults"]
     fees = {k: v for k, v in cfg["checked_bag_fee_twd_per_person_per_leg"].items() if not k.startswith("_")}
@@ -85,6 +105,8 @@ def run_route(cli, cfg, route, allow_followups):
     tw = cfg["taiwan_airports"]
     base = {"engine": "google_flights", "adults": n, "currency": cfg["currency"], "hl": "zh-TW", "gl": "tw",
             "stops": 1}
+    if route["type"] == "two_one_ways":
+        return run_two_one_ways(cli, cfg, route, base, bag)
     if route["type"] == "round_trip":
         params = dict(base, type=1, departure_id=tw, arrival_id=route["japan_in"],
                       outbound_date=cfg["outbound_date"], return_date=cfg["return_date"],
