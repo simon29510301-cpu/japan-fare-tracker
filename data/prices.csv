@@ -14,3 +14,6 @@ query_date,query_time,route_id,route_name,total_twd,fare_twd,bag_fee_twd,outboun
 2026-12-11,11:32,TOY,富山進出,39932,39932,0,CI 170 中華航空 TPE 2027-04-26 07:00→TOY 11:05,（未查回程，假設同航空）,1,
 2026-12-11,11:32,NGO,名古屋進出,27218,23218,4000,IT 206 台灣虎航 TPE 2027-04-26 09:00→NGO 12:55,IT 209 台灣虎航 NGO 2027-05-03 21:45→TPE 23:45,3,
 2026-12-11,11:32,NGO-KMQ,名古屋進、小松出,,,,,,1,Google Flights hasn't returned any results for this query.
+2026-12-12,11:21,TOY,富山進出,,,,,,0,沒有符合條件的去程直飛
+2026-12-12,11:21,NGO,名古屋進出,28218,24218,4000,IT 206 台灣虎航 TPE 2027-04-26 09:00→NGO 12:55,IT 209 台灣虎航 NGO 2027-05-03 21:45→TPE 23:45,3,
+2026-12-12,11:21,NGO-KMQ,名古屋進、小松出,,,,,,1,Google Flights hasn't returned any results for this query.
