@@ -85,7 +85,7 @@ const narrow=box.clientWidth<600,W=Math.max(box.clientWidth,280),H=narrow?300:38
 const vals=S.flatMap(s=>s.pts.map(p=>p.v));let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max((hi-lo)*.15,2000);lo-=pad;hi+=pad;
 const step=[1000,2000,5000,10000,20000,50000].find(x=>(hi-lo)/x<=6)||100000;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
 const x=i=>m.l+(dates.length===1?iw/2:i*iw/(dates.length-1)),y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
-const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',role:'img','aria-label':'三條路線每日最低機票總價折線圖'},box);
+const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',role:'img','aria-label':'各路線每日最低機票總價折線圖'},box);
 for(let v=lo;v<=hi;v+=step){el('line',{x1:m.l,x2:m.l+iw,y1:y(v),y2:y(v),stroke:v===lo?'var(--axis)':'var(--grid)','stroke-width':1},svg);
  el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},svg).textContent=(v/1000).toLocaleString()+'k'}
 const every=Math.ceil(dates.length/Math.floor(iw/70));

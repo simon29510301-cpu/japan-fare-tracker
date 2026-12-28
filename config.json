@@ -27,15 +27,6 @@
   "taiwan_airports": "TPE,TSA",
   "routes": [
     {
-      "id": "TOY",
-      "name": "富山進出",
-      "type": "round_trip",
-      "japan_in": "TOY",
-      "japan_out": "TOY",
-      "followups": 0,
-      "_備註": "只有華航飛，followups=0 時假設回程與去程同一家航空，省下查詢次數"
-    },
-    {
       "id": "NGO",
       "name": "名古屋進出",
       "type": "round_trip",
