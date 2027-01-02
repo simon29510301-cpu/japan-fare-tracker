@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每天查一次三條路線的最低直飛總價，附加到 data/prices.csv。
+"""每天查一次 config.json 各路線的最低直飛總價，附加到 data/prices.csv。
 
 資料來源：SerpApi 的 Google Flights API（需要環境變數 SERPAPI_KEY）。
 測試用：設定 MOCK_DIR 時改讀該資料夾裡的 JSON，不會連網。
